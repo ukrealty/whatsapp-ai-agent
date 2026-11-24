@@ -3,7 +3,6 @@ import express from "express";
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-
 const requiredEnv = [
   "MCP_API_KEY",
   "ZOHO_CLIENT_ID",
