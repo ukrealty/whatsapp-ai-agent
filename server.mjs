@@ -44,11 +44,19 @@ let accessTokenExpiresAt = 0;
 // --------------------------------------------------
 
 function cleanPhone(value) {
-  const digits = String(value || "").replace(/\D/g, "");
+  const raw = String(value || "").trim();
+
+  if (!raw) {
+    throw new Error(
+      "Mobile number is missing. Please collect the customer's WhatsApp number."
+    );
+  }
+
+  const digits = raw.replace(/\D/g, "");
 
   if (digits.length < 8 || digits.length > 15) {
     throw new Error(
-      "Provide the customer's WhatsApp number with country code (8–15 digits)."
+      "Invalid mobile number received. Expected 8–15 digits including country code."
     );
   }
 
