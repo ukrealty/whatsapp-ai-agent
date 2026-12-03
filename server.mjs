@@ -176,8 +176,10 @@ async function zohoUpsertLead(input) {
     );
   }
 
+  const projectName = input.project_name || "Not Selected";
+
   const descriptionLines = [
-    "Project: Celestique Gardens, Goregaon East",
+    `Project: ${projectName}`,
     `Configuration: ${input.configuration || "Not provided"}`,
     `Budget: ${input.budget || "Not provided"}`,
     `Purpose: ${input.purpose || "Not provided"}`,
@@ -213,7 +215,7 @@ async function zohoUpsertLead(input) {
   optionalField(
     record,
     "ZOHO_FIELD_PROJECT",
-    "Celestique Gardens"
+    projectName
   );
 
   optionalField(
@@ -335,7 +337,7 @@ async function zohoUpsertLead(input) {
     message:
       result.message ||
       "Zoho CRM confirmed the lead operation.",
-    project: "Celestique Gardens",
+    project: projectName,
     mobile
   };
 }
@@ -353,7 +355,7 @@ function buildMcpServer() {
   server.tool(
     "upsert_celestique_lead",
 
-    "Create or update a Celestique Gardens enquiry in UK Realty Zoho CRM. Search/deduplicate by the customer's unique Mobile field. Only call after the customer has agreed to be contacted by UK Realty sales. Always pass the WhatsApp number in international format and never invent missing customer details.",
+    "Create or update a UK Realty residential project enquiry in Zoho CRM. Supports all UK Realty projects and general enquiries. Search/deduplicate by the customer's unique Mobile field. Only call after explicit consent to UK Realty sales follow-up. Always pass the WhatsApp number in international format and never invent missing customer details.",
 
     {
       full_name: z.string().min(2).describe(
@@ -368,9 +370,20 @@ function buildMcpServer() {
         "Customer email, only if supplied"
       ),
 
+      project_name: z.enum([
+        "UK Celestique Gardens",
+        "UK Raya",
+        "UK Iona",
+        "UK Luxecity",
+        "UK Iridium",
+        "Boulevard",
+        "Not Selected"
+      ]).describe("Selected UK Realty project. Use Not Selected only when the customer has not chosen a project."),
+
       configuration: z.enum([
         "1 BHK",
         "2 BHK",
+        "2.5 BHK",
         "3 BHK"
       ]).optional(),
 
