@@ -176,7 +176,7 @@ async function zohoUpsertLead(input) {
     );
   }
 
-  const projectName = input.project_name || "Not Selected";
+  const projectName = input.project_name || "General Enquiry";
 
   const descriptionLines = [
     `Project: ${projectName}`,
@@ -212,11 +212,13 @@ async function zohoUpsertLead(input) {
 
   // Optional custom Zoho fields
 
-  optionalField(
-    record,
-    "ZOHO_FIELD_PROJECT",
-    projectName
-  );
+  if (input.project_name) {
+    optionalField(
+      record,
+      "ZOHO_FIELD_PROJECT",
+      projectName
+    );
+  }
 
   optionalField(
     record,
@@ -378,7 +380,7 @@ function buildMcpServer() {
         "UK Iridium",
         "Boulevard",
         "Not Selected"
-      ]).describe("Selected UK Realty project. Use Not Selected only when the customer has not chosen a project."),
+      ]).optional().describe("Selected UK Realty project. Omit for a general enquiry when no project has been selected."),
 
       configuration: z.enum([
         "1 BHK",
